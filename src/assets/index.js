@@ -14,6 +14,7 @@ import shipsmith from "./shipsmith.png";
 import patros from "./patros.png";
 import me from "./me.png";
 import footer from "./footer.png";
+import table from "./table.png";
 
 import backend from "./backend.png";
 import creator from "./creator.png";
@@ -73,6 +74,7 @@ export {
   patros,
   me,
   footer,
+  table,
   backend,
   creator,
   mobile,

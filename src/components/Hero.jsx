@@ -4,105 +4,75 @@ import { motion, AnimatePresence } from "framer-motion";
 import { styles } from "../styles";
 import { profiledoodle } from "../assets";
 
+// Rotating words component (phrases)
 export function RotateWords({
-  text = "",
-  words = [
-    "Graphic Designer",
-    "Video Editor",
-    "Animator",
-    "Product Designer",
-    "UI/UX",
-  ],
+  words = ["DESIGN", "ANIMATION", "VIDEO EDITING", "PRODUCT DESIGN"],
 }) {
   const [index, setIndex] = React.useState(0);
 
   React.useEffect(() => {
     const interval = setInterval(() => {
       setIndex((prevIndex) => (prevIndex + 1) % words.length);
-    }, 5000);
+    }, 3000); // rotate every 3s
     return () => clearInterval(interval);
   }, [words.length]);
 
   return (
-    <div className="-mt-60 text-xl text-center sm:text-4xl font-bold tracking-tighter md:text-6xl md:leading-[4rem] w-40 flex items-center justify-center mx-auto gap-1.5">
-      {text}{" "}
-      <AnimatePresence mode="wait">
-        <motion.p
-          key={words[index]}
-          initial={{ opacity: 0, y: -40 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 40 }}
-          transition={{ duration: 0.5 }}
-        >
-          {words[index]}
-        </motion.p>
-      </AnimatePresence>
-    </div>
+    <AnimatePresence mode="wait">
+      <motion.h2
+        key={words[index]}
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 20 }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
+        className="text-[#915EFF] font-bold text-2xl sm:text-4xl md:text-5xl mt-3"
+      >
+        {words[index]}
+      </motion.h2>
+    </AnimatePresence>
   );
 }
 
 const Hero = () => {
   return (
-    <section className={`relative w-full  h-screen mx-auto`}>
+    <section className="relative w-full h-screen mx-auto">
       <div
-        className={`absolute inset-0 top-[120px]   max-w-full mx-auto ${styles.paddingX} flex flex-row items-start gap-20`}
+        className={`absolute inset-0 top-[120px] max-w-full mx-auto ${styles.paddingX} flex flex-col md:flex-row items-center md:items-start gap-10`}
       >
-        <div className="flex flex-col  justify-center items-center mt-28 md:mt-5 lg:5">
+        {/* Left violet line (desktop only) */}
+        <div className="hidden md:flex flex-col justify-center items-center mt-28 md:mt-5">
           <div className="w-5 h-5 rounded-full bg-[#915EFF]" />
           <div className="w-3 sm:h-80 h-40 violet-gradient" />
         </div>
 
-        <div className="mt-28  md:mt-5 lg:5">
-          <h1 className={`${styles.heroHeadText} `}>
-            HI, I'M <span className="text-[#915EFF]">MAINAK</span>
-          </h1>
+        {/* Content + image */}
+        <div className="flex flex-col md:flex-row md:gap-10 items-center md:items-start">
+          {/* Text */}
+          <div className="mt-10 md:mt-5 text-center md:text-left">
+            <h1 className={`${styles.heroHeadText}`}>
+              HI, I'M <span className="text-[#915EFF]">MAINAK</span>
+            </h1>
 
-          <div className="flex flex-row -mx-9">
-            <p className={`${styles.heroSubText} mt-20 text-white-100`}>
-              I'M A CREATIVE EXPERT IN <br /> DESIGN,ANIMATION,VIDEO EDITING
-              <br />
-              AND PRODUCT DESIGN BLENDING VISUALS <br />
-              WITH FUNCTION.
+            <p className="text-white-100 font-semibold mt-6 text-lg sm:text-2xl md:text-3xl">
+              I'M A CREATIVE EXPERT IN:
             </p>
 
-            <img
-              src={profiledoodle}
-              alt="Mainak's cartoon face"
-              className=" -mt-5 -mx-10 w-[250px] h-[250px] sm:w-[350px] sm:h-[350px] md:w-[450px] md:h-[450px] object-contain Z"
-            />
-            <RotateWords
-              text=""
-              words={[
-                "Graphic Designer",
-                "UI/UX Designer",
-                "Video Editor",
-                "Product Designer",
-                "Animator",
-              ]}
-            />
+            {/* Rotating phrases */}
+            <RotateWords />
+
+            <p className="text-white-100 font-semibold mt-4 text-lg sm:text-2xl md:text-3xl">
+              BLENDING VISUALS WITH FUNCTION.
+            </p>
           </div>
+
+          {/* Image */}
+          <img
+            src={profiledoodle}
+            alt="Mainak's cartoon face"
+            className="mt-6 md:mt-0 w-[200px] sm:w-[300px] md:w-[400px] lg:w-[450px] object-contain z-10"
+          />
         </div>
       </div>
-
-      {/* <ComputersCanvas /> */}
-      {/*      
-      <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center">
-        <a href="#about">
-          <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className="w-3 h-3 rounded-full bg-secondary mb-1"
-            />
-          </div>
-        </a>
-      </div> */}
     </section>
   );
 };
